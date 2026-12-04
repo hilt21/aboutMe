@@ -69,3 +69,31 @@ added. If a day never yields an unsampled record within the recovery window,
 it remains a visible gap. Avoid invented zero counts and all-time claims.
 
 Official mechanism: https://developers.cloudflare.com/web-analytics/faq/
+
+## Empty-day reconciliation (2026-12-04)
+
+The earlier rule marked every omitted RUM group as missing. At low traffic this
+creates false gaps, even when no matching events were recorded. On 2026-12-04,
+separate exact-path day and six-day range queries omitted 2026-11-30 and
+2026-12-02. Host controls were unsampled and nonempty on Nov 28, Nov 29,
+Dec 1, Dec 2 and Dec 3 (3 host PV on Dec 2, none on Nov 30). The English
+profile path had no matching rows on both dates. Chinese-path query also
+returned no rows for this range; scope remains unchanged.
+
+A successful single-day empty response may now be reconciled using a second
+exact-path query and same-host grouped daily positive controls, for only the
+latest six complete UTC dates. Require all returned control/target groups to
+have interval 1 and either same-day host activity or two positive host dates
+in the range. If the range contains a trustworthy positive target observation,
+prefer it. A completely empty or sampled control, network/GraphQL failure,
+oldest retention-boundary day or invalid response cannot establish zero.
+
+Store zero recorded events with `origin: cloudflare-empty`, `sampleInterval: null`,
+`emptyEvidence: {from,to,hostDays}`, and the observation timestamp. This records
+what Cloudflare returned without inventing an unsampled group. It never
+overwrites an existing count. Empty-day records can be corrected by delayed
+unsampled observations for six complete days; then freeze. The UI reports
+no-event days separately from unresolved gaps. The meaning is no matching
+recorded events under the checked queries; a Beacon outage, blocked script,
+or unreported visitor cannot be ruled out. No host-control traffic is added
+to the profile totals. Genuine missing dates remain gaps and lower bounds.

@@ -37,6 +37,7 @@ const updatedLabel = new Date(data.updatedAt).toLocaleDateString(locale==='zh'?'
   {month:'short',day:'numeric',timeZone:'UTC'});
 const stale = snapshotOverdue(data.updatedAt,48*60*60*1000,data.status);
 const incomplete = data.coverage.missingDays>0;
+const emptyDays=data.daily.filter(day=>day.pageViews===0&&day.sampleInterval===null).length;
 ---
 <section class="site-insights" id="site-insights" aria-label={locale==='zh'?'网站访问统计':'Site traffic'} data-updated={data.updatedAt} data-status={data.status}>
   <div class="site-insights-heading">
@@ -75,6 +76,7 @@ const incomplete = data.coverage.missingDays>0;
     <span>
       {available && <span>{locale==='zh'?'更新于 '+updatedLabel+' · UTC':'Updated '+updatedLabel+' · UTC'}</span>}
       {incomplete && <span>{' · '+data.coverage.missingDays+(locale==='zh'?' 天缺失':' missing days')}</span>}
+      {emptyDays>0 && <span title={locale==='zh'?'经两次查询核对，无匹配的已记录事件；不能证明实际无人访问':'Corroborated empty analytics queries; not proof of zero actual visitors'}>{' · '+emptyDays+(locale==='zh'?' 天无记录':' no-event days')}</span>}
       <span id="site-insights-stale" class="site-insights-stale" hidden={!stale}>{locale==='zh'?' · 更新延迟':' · update overdue'}</span>
     </span>
   </div>
