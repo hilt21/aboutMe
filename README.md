@@ -58,14 +58,19 @@ only telemetry source. No credential is exposed to browsers.
   `sampleInterval = 1` and evidence commit SHAs.
 - `src/data/site-analytics.json` is the derived public rolling view.
   Days before the Beacon began (2026-10-24) are `outside`; unobserved
-  days after that point are `missing`, never assumed zero.
+  days after that point are `missing` unless a separate recent range query corroborates no recorded events.
 - Each refresh individually queries the latest seven **complete UTC days**,
   filtered by exact host `hilt21.github.io` and path `/aboutMe/`.
   The last three days may be revised by new unsampled observations.
-  Older unsampled records become final and are never overwritten.
+  Older unsampled records become final and are never overwritten. Corroborated
+  empty-day records have null sampling metadata and remain provisional through
+  the six-day raw-retention safety window.
 - Data with `sampleInterval > 1` is rejected from the verified history,
   even if Cloudflare estimates a nonzero count. Empty API results cannot
-  replace existing days. The public 7-day trend never bridges a missing day.
+  replace existing days. A second exact-path range query with positive unsampled
+  host controls can establish a zero **recorded-event** day, not proof of zero
+  actual visits. Failed, sampled or uncorroborated responses stay missing.
+  The public 7-day trend never bridges a missing day.
 - Totals sum available verified records. Missing days are explicitly
   reported, and a `≥` sign marks totals as lower bounds when necessary.
   An incomplete 30-day period is labeled with its actual coverage dates.

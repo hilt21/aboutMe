@@ -40,3 +40,12 @@ seven days are queried for missed updates, and older verified records
 are finalized. Never overwrite historical values with sampled/empty results.
 Use the deployed snapshot, history, CI run and commit to prove telemetry
 updates. See `docs/site-insights.md`.
+
+
+### Site Insights empty-day evidence (2026-12-04)
+
+Do not confuse a successful query with no recorded events and unavailable data.
+The recent six-day corroboration policy in `docs/site-insights.md` permits a
+zero recorded-event day with explicit evidence and null sample interval. Existing
+positive records remain protected; all-empty, sampled or invalid control results
+remain missing. Preserve the exact English path scope and existing daily scheduler.

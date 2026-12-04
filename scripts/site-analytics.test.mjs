@@ -17,11 +17,13 @@ const group=(date,pv,visits,interval=1)=>({
  count:pv,sum:{visits},avg:{sampleInterval:interval},
  dimensions:{date,requestHost:'hilt21.github.io',requestPath:'/aboutMe/'}
 });
-const setup=(byDay=()=>[])=>{
+const setup=(byDay=()=>[],rangeResult={target:[],control:[]})=>{
   const calls=[];
   const fetchImpl=async(_url,init)=>{
-    const day=JSON.parse(init.body).variables.day;
-    calls.push({day,variables:JSON.parse(init.body).variables});
+    const variables=JSON.parse(init.body).variables;
+    const day=variables.day;
+    calls.push({day,variables});
+    if(!day) return {ok:true,json:async()=>({data:{viewer:{accounts:[rangeResult]}}})};
     return {ok:true,json:async()=>({data:{viewer:{accounts:[{rumPageloadEventsAdaptiveGroups:byDay(day)}]}}})};
   };
   return {fetchImpl,calls};
@@ -61,12 +63,14 @@ test('outside-telemetry periods and missing days remain unknown, never zero',()=
  assert.equal(view.daily.find(x=>x.date==='2026-10-25').state,'missing');
  assert.equal(view.sampled,false);
 });
-test('only 7 complete UTC dates queried individually, no leakage across GitHub Pages projects',async()=>{
+test('queries 7 complete UTC dates and bounded empty-day confirmation, no cross-project counts',async()=>{
  const {fetchImpl,calls}=setup(day=>day==='2026-11-01'?[group(day,10,4)]:[]);
  const result=await refreshSiteAnalytics({...opts,fetchImpl});
- assert.equal(calls.length,7);
+ assert.equal(calls.length,8);
  assert.equal(calls[0].day,'2026-10-26');
- assert.equal(calls.at(-1).day,'2026-11-01');
+ assert.equal(calls[6].day,'2026-11-01');
+ assert.equal(calls[7].variables.from,'2026-10-27');
+ assert.equal(calls[7].variables.to,'2026-11-01');
  assert.ok(calls.every(x=>x.variables.host==='hilt21.github.io'&&x.variables.path==='/aboutMe/'));
  assert.equal(result.history.records.find(x=>x.date==='2026-10-26').pageViews,55);
  assert.equal(result.history.records.find(x=>x.date==='2026-11-01').pageViews,10);
@@ -85,4 +89,53 @@ test('query failure, cross-site response or invalid sampling rejects whole batch
  await assert.rejects(collectDailyObservations({...opts,fetchImpl:wrong.fetchImpl}),/Untrusted/);
  const fail=async()=>({ok:false,status:403});
  await assert.rejects(refreshSiteAnalytics({...opts,fetchImpl:fail}),/403/);
+});
+
+const hostGroup=(day,pv,interval=1)=>({count:pv,avg:{sampleInterval:interval},dimensions:{date:day,requestHost:'hilt21.github.io'}});
+test('confirmed omitted day is a zero recorded-event day with explicit provenance, not an unsampled group',async()=>{
+ const {fetchImpl}=setup(day=>day==='2026-11-01'?[]:[group(day,1,1)],{
+   target:[group('2026-10-30',1,1)],control:[hostGroup('2026-10-30',4),hostGroup('2026-10-31',2)]
+ });
+ const result=await refreshSiteAnalytics({...opts,fetchImpl});
+ const record=result.history.records.find(x=>x.date==='2026-11-01');
+ assert.equal(record.origin,'cloudflare-empty');
+ assert.equal(record.sampleInterval,null);
+ assert.deepEqual([record.pageViews,record.visits],[0,0]);
+ assert.equal(result.snapshot.daily.at(-1).pageViews,0);
+ assert.equal(result.snapshot.daily.at(-1).sampleInterval,null);
+ assert.equal(result.snapshot.coverage.missingDays,1); // only 10-25 remains unobserved
+});
+test('all-empty, sampled or insufficient control cannot turn absent data into zero',async()=>{
+ for(const control of [[],[hostGroup('2026-10-30',4)],[hostGroup('2026-10-30',4,10),hostGroup('2026-11-01',2)]]){
+   const {fetchImpl}=setup(()=>[],{target:[],control});
+   const result=await refreshSiteAnalytics({...opts,fetchImpl});
+   assert.equal(result.snapshot.daily.at(-1).state,'missing');
+ }
+});
+test('same-day host evidence can confirm zero without adding other project visits',async()=>{
+ const {fetchImpl}=setup(()=>[],{target:[],control:[hostGroup('2026-11-01',100)]});
+ const result=await refreshSiteAnalytics({...opts,fetchImpl});
+ assert.equal(result.snapshot.daily.at(-1).pageViews,0);
+ assert.equal(result.snapshot.totals.pageViews,81);
+});
+test('range-positive response wins and an empty observation never overwrites a known positive day',async()=>{
+ const {fetchImpl}=setup(()=>[],{target:[group('2026-11-01',3,2)],control:[hostGroup('2026-10-31',5),hostGroup('2026-11-01',5)]});
+ const result=await refreshSiteAnalytics({...opts,fetchImpl});
+ assert.equal(result.snapshot.daily.at(-1).pageViews,3);
+ assert.equal(result.history.records.find(x=>x.date==='2026-10-31').pageViews,20);
+});
+test('provisional empty day can recover a delayed positive count until end of six-day confirmation window',()=>{
+ const evidence={from:'2026-10-27',to:'2026-11-01',hostDays:['2026-10-31','2026-11-01']};
+ const zero=mergeHistory(base,[{date:'2026-11-01',pageViews:0,visits:0,sampleInterval:null,emptyEvidence:evidence}],NOW);
+ const later=mergeHistory(zero,[],new Date('2026-11-06T12:00:00Z'));
+ assert.equal(later.records.find(r=>r.date==='2026-11-01').state,'provisional');
+ const recovered=mergeHistory(later,[sample('2026-11-01',4,3)],new Date('2026-11-06T13:00:00Z'));
+ assert.equal(recovered.records.find(r=>r.date==='2026-11-01').pageViews,4);
+ assert.equal(recovered.records.find(r=>r.date==='2026-11-01').origin,'cloudflare-rum');
+});
+test('oldest retention-boundary empty date is not inferred as zero',async()=>{
+ const {fetchImpl}=setup(()=>[],{target:[],control:[hostGroup('2026-10-30',4),hostGroup('2026-11-01',2)]});
+ const result=await refreshSiteAnalytics({...opts,fetchImpl});
+ assert.equal(result.history.records.find(r=>r.date==='2026-10-26').pageViews,55);
+ assert.equal(result.observations.some(r=>r.date==='2026-10-26'),false);
 });
