@@ -139,3 +139,28 @@ test('oldest retention-boundary empty date is not inferred as zero',async()=>{
  assert.equal(result.history.records.find(r=>r.date==='2026-10-26').pageViews,55);
  assert.equal(result.observations.some(r=>r.date==='2026-10-26'),false);
 });
+
+
+test('cumulative totals retain dates after they leave the 30-day rolling window',()=>{
+ const view=buildSnapshot(base,new Date('2026-12-05T13:00:00Z'));
+ assert.equal(view.totals,null);
+ assert.deepEqual(view.cumulative.totals,{pageViews:81,visits:68});
+ assert.deepEqual(view.cumulative.period,{from:'2026-10-24',to:'2026-12-04',timeZone:'UTC'});
+ assert.deepEqual(view.cumulative.coverage,{expectedDays:42,knownDays:3,missingDays:39,complete:false,noEventDays:0});
+});
+test('cumulative totals exclude current/future dates and count corroborated empty days as covered',()=>{
+ const evidence={from:'2026-10-27',to:'2026-11-01',hostDays:['2026-10-31','2026-11-01']};
+ const zero=mergeHistory(base,[{date:'2026-11-01',pageViews:0,visits:0,sampleInterval:null,emptyEvidence:evidence}],NOW);
+ const future={...zero,records:[...zero.records,{date:'2026-11-02',pageViews:99,visits:99,sampleInterval:1,state:'provisional',observedAt:'2026-11-03T13:00:00Z',origin:'cloudflare-rum'}]};
+ const view=buildSnapshot(future,NOW);
+ assert.deepEqual(view.cumulative.totals,{pageViews:81,visits:68});
+ assert.equal(view.cumulative.coverage.knownDays,4);
+ assert.equal(view.cumulative.coverage.noEventDays,1);
+ assert.equal(view.cumulative.coverage.missingDays,5);
+});
+test('no recorded days yields null lifetime totals, not invented zeros',()=>{
+ const view=buildSnapshot({...base,records:[]},NOW);
+ assert.equal(view.cumulative.totals,null);
+ assert.equal(view.cumulative.coverage.complete,false);
+ assert.equal(view.cumulative.coverage.missingDays,9);
+});

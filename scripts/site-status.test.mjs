@@ -10,6 +10,7 @@ const sources={
   siteInsights:{status:'ok',updatedAt:'2026-11-11T00:00:00Z',lastAttemptAt:'2026-11-11T00:00:00Z',
     period:{from:'2026-10-10',to:'2026-11-10'},
     coverage:{expectedDays:18,knownDays:17,missingDays:1,complete:false},
+    cumulative:{period:{from:'2026-10-24',to:'2026-11-10',timeZone:'UTC'},coverage:{expectedDays:18,knownDays:17,missingDays:1,complete:false,noEventDays:0}},
     daily:[{date:'2026-11-10',visits:1}],error:'private'},
 };
 
@@ -20,6 +21,7 @@ test('build status exposes source, snapshot timestamps and coverage without raw 
  assert.equal(m.sources.github.status,'stale');
  assert.equal(m.sources.codex.latestObservedDate,'2026-11-09');
  assert.deepEqual(m.sources.siteInsights.coverage,{expectedDays:18,knownDays:17,missingDays:1,complete:false});
+ assert.deepEqual(m.sources.siteInsights.cumulative,sources.siteInsights.cumulative);
  const publicText=JSON.stringify(m);
  assert.doesNotMatch(publicText,/private|1234|lifetimeTokens|secret/);
 });

@@ -28,6 +28,14 @@ export const SiteAnalyticsSnapshot = z.object({
     missingDays:z.number().int().nonnegative(),
     complete:z.boolean()
   }),
+  cumulative:z.object({
+    period:z.object({from:z.string(),to:z.string(),timeZone:z.literal('UTC')}),
+    totals:z.object({pageViews:z.number().int().nonnegative(),visits:z.number().int().nonnegative()}).nullable(),
+    coverage:z.object({
+      expectedDays:z.number().int().nonnegative(),knownDays:z.number().int().nonnegative(),
+      missingDays:z.number().int().nonnegative(),complete:z.boolean(),noEventDays:z.number().int().nonnegative()
+    })
+  }),
   sampled:z.literal(false),
   daily:z.array(z.object({
     date:z.string(),pageViews:z.number().int().nonnegative().nullable(),
