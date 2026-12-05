@@ -97,3 +97,16 @@ no-event days separately from unresolved gaps. The meaning is no matching
 recorded events under the checked queries; a Beacon outage, blocked script,
 or unreported visitor cannot be ruled out. No host-control traffic is added
 to the profile totals. Genuine missing dates remain gaps and lower bounds.
+
+## Cumulative presentation (2026-12-05)
+
+The footer now uses `cumulative.totals` from canonical recorded history, from
+`telemetryStartedAt` through the last complete UTC day. The existing rolling
+`period`, `totals`, `coverage` and `daily` fields remain unchanged for consumers.
+The seven-day sparkline still uses the last seven entries of `daily`. The
+cumulative coverage counts all eligible days, including corroborated zero-event
+days, and identifies missing days across the full history. Incomplete cumulative
+counts retain a lower-bound prefix. No extra API queries, credentials, history
+rewrites or schedules are introduced. The public build manifest exposes the
+cumulative period and coverage. Recent provisional values may still be corrected;
+cumulative values are recorded counts, not a guarantee of monotonicity or unique people.

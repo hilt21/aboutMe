@@ -109,6 +109,25 @@ export function mergeHistory(history, observations, now = new Date()) {
   return assertHistory(next);
 }
 
+// Lifetime totals use the same complete-day cutoff as the rolling view.
+export function buildCumulative(history, to) {
+  assertHistory(history);
+  const from=history.telemetryStartedAt;
+  const records=history.records.filter(r=>r.date>=from&&r.date<=to);
+  const expectedDays=Math.max(0,Math.round((ms(to)-ms(from))/DAY_MS)+1);
+  const knownDays=records.length;
+  return {
+    period:{from,to,timeZone:'UTC'},
+    totals:knownDays?{
+      pageViews:records.reduce((sum,r)=>sum+r.pageViews,0),
+      visits:records.reduce((sum,r)=>sum+r.visits,0)
+    }:null,
+    coverage:{expectedDays,knownDays,missingDays:expectedDays-knownDays,
+      complete:expectedDays>0&&knownDays===expectedDays,
+      noEventDays:records.filter(r=>r.origin==='cloudflare-empty').length}
+  };
+}
+
 export function buildSnapshot(history, now = new Date(), {status='ok', lastAttemptAt=now.toISOString(), error=null} = {}) {
   assertHistory(history);
   const dates=windowDates(now), recordMap=new Map(history.records.map(x=>[x.date,x]));
@@ -129,7 +148,7 @@ export function buildSnapshot(history, now = new Date(), {status='ok', lastAttem
     schemaVersion:2,source:history.source,status,updatedAt:now.toISOString(),lastAttemptAt,error,
     host:ANALYTICS_HOST,path:ANALYTICS_PATH,
     period:{from:dates[0],to:dates.at(-1),timeZone:'UTC'},
-    totals,coverage,sampled:false,daily
+    totals,coverage,sampled:false,daily,cumulative:buildCumulative(history,dates.at(-1))
   };
 }
 

@@ -46,9 +46,9 @@ Local builds without `SITE_SOURCE_SHA` report `sourceCommit: null`.
 
 ## Site Insights (Cloudflare)
 
-The quiet bilingual Site Insights component above the footer displays the last
-30 complete UTC days, or the actual period since the Beacon was installed when
-30 days of observations are not yet available. Cloudflare Web Analytics is the
+The quiet bilingual Site Insights component above the footer displays cumulative
+recorded Visits and Page Views since telemetry began on 2026-10-24, alongside
+the latest seven complete UTC days of Page Views. Cloudflare Web Analytics is the
 only telemetry source. No credential is exposed to browsers.
 
 ### Daily history and refresh rules
@@ -73,8 +73,12 @@ only telemetry source. No credential is exposed to browsers.
   The public 7-day trend never bridges a missing day.
 - Totals sum available verified records. Missing days are explicitly
   reported, and a `≥` sign marks totals as lower bounds when necessary.
-  An incomplete 30-day period is labeled with its actual coverage dates.
-- The daily history is retained beyond the public 30-day rolling window.
+  The cumulative heading states its start date; unknown days are never silently zero.
+- The full daily history is retained beyond the 30-day rolling window. The
+  snapshot retains its existing rolling fields and adds a `cumulative` summary
+  derived from the entire eligible history. The footer uses cumulative coverage
+  for lower-bound and no-event annotations; the sparkline remains seven days.
+  The build manifest exposes cumulative period and coverage alongside rolling metadata.
 
 The same GitHub Pages workflow refreshes only telemetry daily at 04:20 UTC.
 The Monday ChatGPT editorial scheduler remains separate. An Actions

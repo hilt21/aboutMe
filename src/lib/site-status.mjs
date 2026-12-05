@@ -24,6 +24,10 @@ export function createSiteStatus({sourceCommit = null, builtAt, github, projects
       },
       siteInsights: {
         ...snapshot(siteInsights),
+        cumulative: {
+          period: { ...siteInsights.cumulative.period },
+          coverage: { ...siteInsights.cumulative.coverage },
+        },
         period: {from: siteInsights.period.from, to: siteInsights.period.to, timeZone: 'UTC'},
         coverage: {
           expectedDays: siteInsights.coverage.expectedDays,

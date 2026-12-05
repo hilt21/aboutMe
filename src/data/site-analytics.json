@@ -235,5 +235,23 @@
       "sampleInterval": 1,
       "state": "provisional"
     }
-  ]
+  ],
+  "cumulative": {
+    "period": {
+      "from": "2026-10-24",
+      "to": "2026-12-04",
+      "timeZone": "UTC"
+    },
+    "totals": {
+      "pageViews": 314,
+      "visits": 249
+    },
+    "coverage": {
+      "expectedDays": 42,
+      "knownDays": 42,
+      "missingDays": 0,
+      "complete": true,
+      "noEventDays": 2
+    }
+  }
 }

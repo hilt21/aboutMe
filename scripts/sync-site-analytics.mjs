@@ -18,7 +18,8 @@ try {
   console.log('Site Insights updated: '+result.snapshot.period.to+
     ', '+result.snapshot.totals?.pageViews+' PV, '+result.snapshot.totals?.visits+
     ' visits, '+result.snapshot.coverage.knownDays+'/'+result.snapshot.coverage.expectedDays+
-    ' known days, '+result.observations.length+' daily responses');
+    ' known days, '+result.observations.length+' daily responses; cumulative '+
+    result.snapshot.cumulative.totals?.pageViews+' PV, '+result.snapshot.cumulative.totals?.visits+' visits');
 } catch (error) {
   // Errors do not alter the verified daily history or publish fabricated zeroes.
   await writeFile(snapshotPath,JSON.stringify({...previous,status:'stale',

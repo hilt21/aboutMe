@@ -18,6 +18,7 @@ test('public build provenance reflects exact snapshot metadata without implying 
   assert.equal(status.sources.codex.lastSyncedAt,codex.last_synced_at);
   assert.equal(status.sources.siteInsights.status,analytics.status);
   assert.equal(status.sources.siteInsights.coverage.missingDays,analytics.coverage.missingDays);
+  assert.deepEqual(status.sources.siteInsights.cumulative,{period:analytics.cumulative.period,coverage:analytics.cumulative.coverage});
   assert.ok(!('deployStatus' in status),'build must not claim deployment confirmation');
 });
 for(const locale of ['en','zh'])test(`${locale}: static HTML, metadata, profile schema, crawlable links and assets`,()=>validatePage(pages[locale],{...config,locale}));
@@ -67,3 +68,21 @@ for(const [name,mutate] of [
   ['fabricated identity',html=>html.replace('"sameAs":[','"sameAs":["https://example.org/",')],
   ['broken internal link',html=>html.replace('</body>',`<a href="${config.base}missing/">Broken</a></body>`)],
 ])test(`regression detector rejects ${name}`,()=>assert.throws(()=>validatePage(mutate(pages.en),{...config,locale:'en'})));
+
+for(const locale of ['en','zh'])test(locale+': Site Insights presents cumulative recorded totals and seven-day trend',()=>{
+ const analytics=JSON.parse(readFileSync('src/data/site-analytics.json','utf8'));
+ const nodes=elements(pages[locale]);
+ const section=nodes.find(n=>attr(n,'id')==='site-insights');
+ assert.ok(section);
+ const descendants=nodes.filter(n=>{for(let p=n.parentNode;p;p=p.parentNode)if(p===section)return true;return false;});
+ const text=n=>n.nodeName==='#text'?n.value:(n.childNodes??[]).map(text).join('');
+ const metrics=descendants.filter(n=>n.tagName==='strong').map(text);
+ const expected=analytics.cumulative.totals;
+ const prefix=analytics.cumulative.coverage.missingDays?'≥':'';
+ assert.deepEqual(metrics,expected?[prefix+expected.visits.toLocaleString('en-US'),prefix+expected.pageViews.toLocaleString('en-US')]:[]);
+ assert.ok(text(section).includes(locale==='zh'?'累计访问次数':'Total Visits'));
+ assert.ok(text(section).includes(locale==='zh'?'累计页面浏览量':'Total Page Views'));
+ assert.ok(text(section).includes(locale==='zh'?'7 天趋势':'7-DAY TREND'));
+ assert.ok(text(section).includes(locale==='zh'?'自 ':'SINCE '));
+ assert.doesNotMatch(text(section),/LAST 30 COMPLETE DAYS|最近 30 个完整自然日/);
+});

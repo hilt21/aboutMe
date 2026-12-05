@@ -49,3 +49,10 @@ The recent six-day corroboration policy in `docs/site-insights.md` permits a
 zero recorded-event day with explicit evidence and null sample interval. Existing
 positive records remain protected; all-empty, sampled or invalid control results
 remain missing. Preserve the exact English path scope and existing daily scheduler.
+
+### Site Insights cumulative presentation (2026-12-05)
+
+The footer presents cumulative recorded visits and page views since telemetry
+began, alongside the latest seven complete UTC days of trends. Retain the
+30-day snapshot contract, derive cumulative totals/coverage from the full
+verified history, and preserve the existing collector and schedule.
