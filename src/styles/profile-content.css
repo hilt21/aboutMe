@@ -3,27 +3,54 @@
   --body-copy-size: .875rem;
   --support-copy-size: .75rem;
 }
-.profile-page .career-track .track-heading,
-.profile-page .curiosity-track .track-heading { font-size: var(--support-copy-size); letter-spacing: .04em; }
+.profile-page .career-track .track-heading { font-size: var(--support-copy-size); letter-spacing: .04em; }
 .profile-page .track-nodes p { font-size: var(--body-copy-size); line-height: 1.7; }
 .profile-page .place-label { font-size: .8125rem; }
 .profile-page .node-caption { color: var(--muted); font-size: var(--support-copy-size); }
 .profile-page .ambassador-label { font-size: .625rem; line-height: 1.4; }
 .profile-page .career-detail summary { min-height: 44px; font-size: var(--support-copy-size); }
 .profile-page .career-detail p { font-size: var(--body-copy-size); line-height: 1.7; }
-.profile-page .curiosity-track { margin-top: 32px; padding-top: 28px; }
-.profile-page .curiosity-nodes h4 { font-size: 1.125rem; }
+.profile-page .background-section { padding-bottom: 12px; }
+#capabilities { order: 4; margin-top: 8px; }
+#how-i-work { margin-bottom: 8px; }
+.disclosure-entry {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 20px;
+  min-height: 44px;
+  padding: 8px 0;
+  list-style: none;
+  cursor: pointer;
+}
+.disclosure-entry::-webkit-details-marker { display: none; }
+.disclosure-entry:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.disclosure-title { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.disclosure-hint { color: var(--muted); font-size: var(--body-copy-size); }
+.disclosure-entry .detail-plus { font-size: 1.125rem; color: var(--accent); }
+.disclosure-entry:hover .disclosure-title { color: var(--accent); }
+.profile-disclosure[open] > .disclosure-entry .detail-plus { transform: rotate(45deg); }
+.profile-page .capability-nodes > li { padding-block: 16px 13px; }
+.profile-page .capability-nodes h4 { font-size: 1.125rem; text-wrap: balance; }
+.working-principles { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+.profile-page .working-principles > li { border-top: 1px solid var(--line); padding: 11px 0 13px; }
+.profile-page .working-principles h4 { font-size: var(--body-copy-size); margin-bottom: 3px; }
+.profile-page .working-principles p { max-width: 49ch; }
+.profile-page .working-example { margin-top: 2px; max-width: 49ch; }
+.profile-page .working-example .interest-evidence { margin-top: 0; }
 .profile-page .interest-evidence { font-size: var(--support-copy-size); color: var(--muted); line-height: 1.6; overflow-wrap: anywhere; }
-.profile-page a.interest-evidence { min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+.profile-page a.interest-evidence { width: fit-content; min-height: 44px; margin-top: 4px; text-decoration: underline; text-underline-offset: 4px; }
 .profile-page a.interest-evidence:hover { color: var(--accent); }
-.profile-page .activity { padding-block: 48px; }
+.profile-page .activity { padding-block: 32px 48px; }
 .profile-page .activity .eyebrow { font-size: .625rem; }
-.profile-page .activity .section-title { margin-bottom: 32px; }
-.profile-page .activity-panel { border-top: 1px solid var(--line); padding-top: 20px; }
-.profile-page .activity-panel-heading { min-height: 44px; }
+.profile-page .activity .section-title { margin-bottom: 6px; }
+.profile-page .activity-panel { border-top: 1px solid var(--line); padding-top: 0; }
+.profile-page .activity-panel-heading { min-height: 44px; margin-bottom: 2px; }
 .profile-page .activity-panel-heading h3 { font-size: 1.1875rem; }
-.profile-page .activity-panel-heading a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; min-width: 44px; font-size: var(--support-copy-size); text-decoration: underline; text-underline-offset: 4px; }
-.profile-page .activity-metrics { min-height: 178px; gap: 24px 16px; }
+.profile-page .activity-panel-heading a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; min-width: 44px; padding-inline: 6px; margin-inline: -6px; font-size: var(--support-copy-size); text-decoration: underline; text-underline-offset: 4px; }
+.profile-page .activity-panel-heading a:focus-visible { outline-offset: -2px; }
+.profile-page .activity-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); min-height: 0; column-gap: 12px; margin-bottom: 24px; }
+.profile-page .activity-metrics > div { display: flex; flex-direction: column; justify-content: space-between; }
 .profile-page .activity-metrics span { font-size: var(--support-copy-size); line-height: 1.5; }
 .profile-page .activity-metrics strong { font-size: 1.625rem; }
 .profile-page .activity-months { font-size: .625rem; }
@@ -50,11 +77,13 @@
 .profile-page .provenance a { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; text-decoration: underline; text-underline-offset: 4px; }
 .profile-page .provenance a > span:first-child { min-width: 0; }
 .profile-page .back-top { width: 44px; height: 44px; font-size: 1.125rem; }
-@media (min-width: 901px) and (max-width: 1100px) {
-  .profile-page .activity-metrics { min-height: 234px; }
-}
 @media (max-width: 900px) {
-  .profile-page .activity-metrics { min-height: 0; }
+  .profile-page .activity-grid { row-gap: 12px; }
+}
+@media (min-width: 901px) {
+  .profile-page .activity-grid { row-gap: 0; }
+  .profile-page .activity-panel { display: grid; grid-row: span 4; grid-template-rows: subgrid; align-items: start; }
+  .profile-page .activity-metrics { align-self: stretch; align-content: stretch; }
 }
 @media (min-width: 641px) and (min-height: 551px) and (max-height: 650px) {
   .profile-page .profile-dock .hero { padding-top: 20px; }
@@ -65,18 +94,25 @@
   .profile-page .career-track { margin-top: 8px; }
   .profile-page .career-track .track-heading { margin-bottom: 8px; }
 }
+@media (min-width: 641px) and (max-width: 850px) {
+  .capability-nodes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 640px) {
   .profile-page .career-track { margin-top: 6px; }
   .profile-page .career-nodes p { line-height: 1.6; }
-  .profile-page .curiosity-track { margin-top: 28px; }
-  .profile-page .curiosity-nodes > li { padding-bottom: 28px; }
-  .profile-page .interest-evidence { margin-top: 8px; }
-  .profile-page .activity { padding-block: 36px; }
-  .profile-page .activity-grid { gap: 32px; }
-  .profile-page .activity-panel + .activity-panel { padding-top: 24px; }
+  .disclosure-entry { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .profile-page .capability-nodes > li { padding: 0 0 10px 17px; }
+  .profile-page .capability-nodes > li:last-child { padding-bottom: 0; }
+  .profile-page .capability-nodes h4 { text-wrap: wrap; }
+  .working-principles { grid-template-columns: minmax(0, 1fr); }
+  .profile-page .activity { padding-block: 24px 36px; }
   .profile-page .closing { padding-block: 44px; }
   .profile-page .site-insights { padding-block: 20px; }
   .profile-page footer { grid-template-columns: minmax(0, 1fr) 44px; gap: 12px 20px; }
   .profile-page .provenance { grid-column: 1 / -1; grid-row: 2; }
   .profile-page .back-top { grid-column: 2; grid-row: 1; }
+}
+@media (max-width: 360px) {
+  .disclosure-hint { font-size: var(--support-copy-size); }
+  .profile-page .activity-metrics { column-gap: 8px; }
 }
