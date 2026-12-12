@@ -19,12 +19,42 @@ const { locale } = Astro.props;
       <li><span class="track-dot" aria-hidden="true"></span><h4>CRRC</h4><p>{locale === 'zh' ? "铁路车辆与系统集成" : "Rolling stock & system integration"}</p><span class="node-caption">{locale === 'zh' ? "工程职业基础" : "Engineering foundations"}</span></li>
     </ol>
   </div>
-  <div class="background-track curiosity-track">
-    <h3 class="track-heading"><span class="track-symbol" aria-hidden="true">✧</span><span>{locale === 'zh' ? "兴趣与实践" : "CURIOSITY & PRACTICE"}</span></h3>
-    <ul class="track-nodes curiosity-nodes">
-      <li><span class="interest-icon" aria-hidden="true"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="7"/><ellipse cx="14" cy="14" rx="13" ry="4" transform="rotate(-30 14 14)"/><path d="M23 3v4m-2-2h4"/></svg></span><h4>{locale === 'zh' ? "天文" : "Astronomy"}</h4><p>{locale === 'zh' ? "探索宇宙与科学知识，也将学习材料转化为可交互的工具。" : "Exploring space and science, and making learning interactive."}</p><a class="interest-evidence" href="https://github.com/hilt21/Quiz410" target="_blank" rel="noopener noreferrer"><span>{locale === 'zh' ? "Quiz410 · 科学学习工具" : "Quiz410 · Science learning"}</span><span aria-hidden="true">↗</span></a></li>
-      <li><span class="interest-icon" aria-hidden="true"><svg viewBox="0 0 28 28"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M14 1v8m0 10v8M1 14h8m10 0h8M5 5l4 4m10 10 4 4M5 23l4-4m10-10 4-4"/><circle cx="14" cy="14" r="1"/></svg></span><h4>AI Harness</h4><p>{locale === 'zh' ? "探索如何通过权限、状态与证据，让 Agent 执行可控、结果可验证。" : "Exploring how permissions, state and evidence make agent execution controllable and verifiable."}</p><span class="interest-evidence">Adaptive Harness Runtime · KEPLAR</span></li>
-      <li><span class="interest-icon" aria-hidden="true"><svg viewBox="0 0 28 28"><rect x="2" y="4" width="24" height="20" rx="2"/><path d="M2 10h24m-20-3h1m2 0h1m2 0h1M11 14l-3 3 3 3m6-6 3 3-3 3"/></svg></span><h4>{locale === 'zh' ? "网站与工具搭建" : "Web building"}</h4><p>{locale === 'zh' ? "把研究、学习和日常需求转化为网站与可使用的工具。" : "Turning research, learning and everyday needs into websites and useful tools."}</p><a class="interest-evidence" href="https://hilt21.github.io/ai-native-lexicon/"><span>{locale === 'zh' ? "AI Native Lexicon · 精选作品" : "AI Native Lexicon · Selected work"}</span><span aria-hidden="true">↗</span></a></li>
+  <details class="profile-disclosure" id="capabilities">
+    <summary class="disclosure-entry">
+      <span class="disclosure-title">{locale === 'zh' ? "核心能力" : "Capabilities"}<span aria-hidden="true" class="detail-plus">+</span></span>
+      <span class="disclosure-hint">{locale === 'zh' ? "铁路制动集成 · Agent 执行框架 · 架构治理" : "Rail braking · Agent harnesses · Architecture"}</span>
+    </summary>
+    <ul class="track-nodes curiosity-nodes capability-nodes" role="list">
+      <li>
+        <h4>{locale === 'zh' ? "工业系统工程" : "Industrial Systems Engineering"}</h4>
+        <p>{locale === 'zh' ? "开展铁路制动设计和转向架集成，关注系统接口、安全与可靠性。" : "Railway braking and bogie integration, with attention to interfaces, safety and reliability."}</p>
+        <a class="interest-evidence" href="#background"><span>{locale === 'zh' ? "铁路制动经历" : "Railway braking experience"}</span><span aria-hidden="true">↑</span></a>
+      </li>
+      <li>
+        <h4>{locale === 'zh' ? "Agent 与 Harness 工程" : "Agent & Harness Engineering"}</h4>
+        <p>{locale === 'zh' ? "为持久 Agent 设计执行环境，明确执行边界、验证与反馈。" : "Design persistent agents with explicit execution boundaries, verification and feedback."}</p>
+        <a class="interest-evidence" href="https://github.com/hilt21/project-router#系统如何工作" target="_blank" rel="noopener noreferrer"><span>{locale === 'zh' ? "project-router 工作流回执" : "project-router workflow receipts"}</span><span aria-hidden="true">↗</span></a>
+      </li>
+      <li>
+        <h4>{locale === 'zh' ? "架构与复杂度治理" : "Architecture & Complexity Governance"}</h4>
+        <p>{locale === 'zh' ? "用模块解耦和明确的状态管理控制复杂度，让系统易于维护和并行开发。" : "Use module boundaries and explicit state to keep complex systems maintainable."}</p>
+        <a class="interest-evidence" href="https://github.com/hilt21/project-router/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer"><span>{locale === 'zh' ? "project-router 架构设计" : "project-router architecture"}</span><span aria-hidden="true">↗</span></a>
+      </li>
+      <li>
+        <h4>{locale === 'zh' ? "产品工程" : "Product Engineering"}</h4>
+        <p>{locale === 'zh' ? "定义问题，确定 MVP 和技术取舍，并写出可验证的验收标准。" : "Frame the problem, choose an MVP and define testable acceptance criteria."}</p>
+        <a class="interest-evidence" href="https://github.com/hilt21/NovaCreo" target="_blank" rel="noopener noreferrer"><span>{locale === 'zh' ? "NovaCreo 原型" : "NovaCreo prototype"}</span><span aria-hidden="true">↗</span></a>
+      </li>
+      <li>
+        <h4>{locale === 'zh' ? "知识工程" : "Knowledge Engineering"}</h4>
+        <p>{locale === 'zh' ? "把研究和实践整理成可查找、可复用的结构化知识。" : "Turn research and practice into structured knowledge that can be found and reused."}</p>
+        <a class="interest-evidence" href="https://hilt21.github.io/ai-native-lexicon/" target="_blank" rel="noopener noreferrer"><span>AI Native Lexicon</span><span aria-hidden="true">↗</span></a>
+      </li>
+      <li>
+        <h4>{locale === 'zh' ? "人机协作体验设计" : "Human–AI Experience Design"}</h4>
+        <p>{locale === 'zh' ? "用可视化和渐进式披露，让人更容易理解和引导 AI 工作流。" : "Use visualization and progressive disclosure to make AI workflows easier to understand and steer."}</p>
+        <a class="interest-evidence" href="https://hilt21.github.io/aboutMe/" target="_blank" rel="noopener noreferrer"><span>{locale === 'zh' ? "aboutMe 职业画像" : "aboutMe profile"}</span><span aria-hidden="true">↗</span></a>
+      </li>
     </ul>
-  </div>
+  </details>
 </section>

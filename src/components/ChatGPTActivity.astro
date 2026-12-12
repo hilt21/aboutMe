@@ -8,14 +8,13 @@ import { activityCalendar, formatTokenBillions } from '../lib/activity-view';
 import { snapshotOverdue } from '../lib/snapshot-freshness';
 import ActivityCalendar from './ActivityCalendar.astro';
 const data = activitySchema.parse(raw);
+const dailyNewestFirst = [...data.daily].sort((a, b) => b.date.localeCompare(a.date));
 const analytics = activitySchema.parse(analyticsRaw);
 const end = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const level = (value: number) => value === 0 ? 0 : value < 1e7 ? 1 : value < 5e7 ? 2 : value < 1e8 ? 3 : 4;
 const days = activityCalendar(data.daily.map(day => ({date:day.date,value:day.value,level:level(day.value)})), end);
 const metrics = [
   ['lifetimeTokens','Lifetime tokens','累计 Token'],
-  ['peakDailyTokens','Peak daily tokens','单日 Token 峰值'],
-  ['longestRunningTurnSec','Longest task · seconds','最长任务 · 秒'],
   ['longestStreakDays','Longest streak · days','最长连续 · 天'],
   ['currentStreakDays','Current streak · days','当前连续 · 天'],
 ] as const;
@@ -25,7 +24,7 @@ const stale = snapshotOverdue(data.last_synced_at,48*3600000);
 <section class="activity-panel chatgpt-activity" id="codex-panel" aria-labelledby="codex-heading" data-synced={data.last_synced_at??''}>
   <div class="activity-panel-heading"><h3 id="codex-heading">Codex</h3><span class="activity-overdue" hidden={!stale}>{locale === 'zh' ? "更新延迟" : "Update overdue"}</span></div>
   <div class="activity-metrics">
-    {metrics.map(([key,en,zh]) => <div><span>{locale === 'zh' ? zh : en}</span><strong title={data.summary[key]?.toLocaleString('en-US')??'Unknown / 未知'}>{key==='lifetimeTokens'||key==='peakDailyTokens'?formatTokenBillions(data.summary[key]):data.summary[key]?.toLocaleString('en-US')??'—'}</strong></div>)}
+    {metrics.map(([key,en,zh]) => <div><span>{locale === 'zh' ? zh : en}</span><strong title={data.summary[key]?.toLocaleString('en-US')??'Unknown / 未知'}>{key==='lifetimeTokens'?formatTokenBillions(data.summary[key]):data.summary[key]?.toLocaleString('en-US')??'—'}</strong></div>)}
   </div>
   <ActivityCalendar locale={locale} days={days} label={locale==='zh'?'Codex Token 日历 · 最近 183 天':'Codex Token calendar · last 183 days'} metric="tokens" />
   <details class="activity-info"><summary>{locale === 'zh' ? "数据说明" : "Data details"}</summary>
@@ -35,12 +34,12 @@ const stale = snapshotOverdue(data.last_synced_at,48*3600000);
       <div><dt>{locale === 'zh' ? "来源" : "Source"}</dt><dd>{data.source}</dd></div>
       <div><dt>{locale === 'zh' ? "统计截止" : "Statistics cutoff"}</dt><dd>{locale === 'zh' ? "未知 · 来源未提供" : "Unknown · not supplied"}</dd></div>
       <div><dt>{locale === 'zh' ? "最近同步" : "Last synced"}</dt><dd>{data.last_synced_at??'—'}</dd></div>
-      <div><dt>{locale === 'zh' ? "最晚观测日期" : "Latest observed date"}</dt><dd>{data.daily.at(-1)?.date??'—'}</dd></div>
+      <div><dt>{locale === 'zh' ? "最晚观测日期" : "Latest observed date"}</dt><dd>{dailyNewestFirst[0]?.date??'—'}</dd></div>
     </dl>
     <p>{locale === 'zh' ? "Token 汇总展示：1B = 十亿 Token，保留一位小数。下方保留精确数值。" : "Token summary display: 1B = 1,000,000,000 tokens, rounded to one decimal place. Exact values are retained below."}</p>
     <dl class="activity-provenance"><div><dt>{locale === 'zh' ? "精确累计 Token" : "Exact lifetime tokens"}</dt><dd>{data.summary.lifetimeTokens?.toLocaleString('en-US')??'—'}</dd></div><div><dt>{locale === 'zh' ? "精确单日 Token 峰值" : "Exact peak daily tokens"}</dt><dd>{data.summary.peakDailyTokens?.toLocaleString('en-US')??'—'}</dd></div></dl>
     <p class="activity-thresholds">{locale === 'zh' ? "Token 色阶：0 · 低于一千万 · 低于五千万 · 低于一亿 · 一亿及以上" : "Token intensity: 0 · <10M · <50M · <100M · ≥100M"}</p>
-    <div class="activity-table"><table><caption>{locale === 'zh' ? "已观测的每日 Token 总数；省略日期为未知" : "Observed daily Token totals; omitted dates are unknown"}</caption><thead><tr><th>Date / 日期</th><th>Tokens</th></tr></thead><tbody>{data.daily.map(day => <tr><th scope="row">{day.date}</th><td>{day.value.toLocaleString('en-US')}</td></tr>)}</tbody></table></div>
+    <div class="activity-table"><table><caption>{locale === 'zh' ? "已观测的每日 Token 总数（最新在前）" : "Observed daily Token totals (newest first)"}</caption><thead><tr><th>Date / 日期</th><th>Tokens</th></tr></thead><tbody>{dailyNewestFirst.map(day => <tr><th scope="row">{day.date}</th><td>{day.value.toLocaleString('en-US')}</td></tr>)}</tbody></table></div>
     <p>{locale === 'zh' ? "Usage Analytics · 工作区 turns · 单独可选导入" : "Usage Analytics · workspace turns · separate optional import"}</p>
     {analytics.last_synced_at ? <><p>{analytics.source} · {analytics.last_synced_at}</p><div class="activity-table"><table><thead><tr><th>Date / 日期</th><th>Workspace turns</th></tr></thead><tbody>{analytics.daily.map(day => <tr><th scope="row">{day.date}</th><td>{day.value}</td></tr>)}</tbody></table></div></> : <p>{locale === 'zh' ? "未导入 · 尚无已验证 Usage Analytics 快照" : "Not imported · no verified Usage Analytics snapshot"}</p>}
   </details>
