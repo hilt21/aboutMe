@@ -22,6 +22,7 @@ export function watchTrainSeason(mount: (christmas: boolean) => () => void) {
     if (christmas !== current) {
       unmount?.();
       current = christmas;
+      document.documentElement.dataset.season = christmas ? 'christmas' : 'regular';
       unmount = mount(christmas);
     }
     timer = window.setTimeout(refresh, untilMidnight);
@@ -34,6 +35,7 @@ export function watchTrainSeason(mount: (christmas: boolean) => () => void) {
     unmount?.();
     unmount = undefined;
     current = undefined;
+    delete document.documentElement.dataset.season;
     document.removeEventListener('visibilitychange', onVisible);
   }
   function resume() {

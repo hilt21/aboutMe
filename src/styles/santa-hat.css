@@ -1,0 +1,132 @@
+/* The original <img> sets the dimensions. All the artwork scales with it. */
+.holiday-portrait {
+  position: relative;
+  flex: none;
+  display: inline-grid;
+}
+.holiday-portrait > img { display: block; }
+:root:not([data-season="christmas"]) .santa-hat { display: none; }
+.santa-hat {
+  position: absolute;
+  inset: -25% 0 25%;
+  pointer-events: none;
+  container-type: inline-size;
+  transform-origin: 50% 38%;
+}
+.santa-hat > span,
+.santa-hat > span::before,
+.santa-hat > span::after {
+  position: absolute;
+  inset: 0;
+}
+.santa-hat .felt {
+  clip-path: polygon(10% 42%, 12% 26%, 16% 16%, 22% 9%, 30% 4%, 39% 2%, 49% 3%, 59% 7%, 67% 15%, 72% 24%, 75% 36%, 26% 42%, 27% 24%, 19% 33%, 16% 42%);
+  clip-path: shape(from 10% 42%,
+    curve to 23% 7% with 11% 29% / 11% 15%,
+    curve to 49% 4% with 30% 2% / 37% 0%,
+    curve to 69% 19% with 57% 7% / 66% 10%,
+    curve to 75% 37% with 71% 25% / 73% 23%,
+    line to 26% 43%,
+    curve to 27% 24% with 25% 37% / 25% 30%,
+    curve to 15% 42% with 20% 29% / 17% 33%,
+    close);
+  background:
+    radial-gradient(ellipse 25% 12% at 49% 35%, #5e0b18 12%, #7d0f1e99 44%, transparent 82%),
+    radial-gradient(ellipse 15% 16% at 26% 23%, #560d1d 4%, #930e1e85 47%, transparent 75%),
+    radial-gradient(ellipse 33% 32% at 43% 11%, #ff5941, #df2626 46%, #b61420 75%, #750b1b);
+}
+.santa-hat .felt::before {
+  content: "";
+  clip-path: polygon(8% 41%, 9% 3%, 45% 0, 34% 11%, 29% 21%, 17% 41%);
+  clip-path: shape(from 8% 43%, line to 8% 0%, line to 43% 0%,
+    curve to 30% 16% with 35% 3% / 33% 11%,
+    curve to 16% 42% with 27% 21% / 19% 30%, close);
+  background:
+    radial-gradient(ellipse 15% 15% at 22% 15%, #fa442b, transparent 82%),
+    linear-gradient(117deg, #8e1018 5%, #ec3026 18%, #a20d20 29%);
+}
+.santa-hat .felt::after {
+  content: "";
+  background:
+    radial-gradient(ellipse 23% 12% at 46% 30%, transparent 54%, #8b122129 68%, transparent 82%),
+    repeating-linear-gradient(63deg, transparent 0 .52cqi, #52000913 .56cqi .78cqi),
+    repeating-linear-gradient(-63deg, transparent 0 .52cqi, #ffddc317 .56cqi .78cqi);
+}
+.santa-hat .band {
+  filter: drop-shadow(0 .8cqi .64cqi #3917106b);
+}
+.santa-hat .band::before {
+  content: "";
+  clip-path: polygon(22% 41%,23% 36%,28% 33%,39% 30%,55% 28%,68% 29%,75% 31%,77% 34%,77% 41%,75% 44%,64% 42%,50% 42%,35% 44%,25% 49%,22% 47%);
+  clip-path: shape(from 22% 41%,
+    curve to 25% 35% with 22% 38% / 23% 36%,
+    curve to 51% 28% with 31% 31% / 41% 29%,
+    curve to 74% 30% with 60% 27% / 70% 28%,
+    curve to 77% 40% with 78% 32% / 78% 36%,
+    curve to 73% 44% with 77% 43% / 75% 45%,
+    curve to 49% 42% with 65% 41% / 58% 41%,
+    curve to 27% 48% with 39% 43% / 32% 46%,
+    curve to 22% 41% with 23% 50% / 22% 46%,
+    close);
+  background:
+    linear-gradient(100deg, #a38773 22%, transparent 33% 72%, #8a685c 82%),
+    repeating-linear-gradient(82deg, #8e522211 0 .34cqi, transparent .4cqi 1.6cqi),
+    radial-gradient(ellipse 40% 20% at 55% 48%, #bdab9f 28%, #ece1cb 39%, #fff8e9 57%, #fffef8 78%, #e3d7bf 99%);
+}
+.santa-hat .puff {
+  inset: 34% auto auto 2%;
+  width: 19%;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 .8cqi .8cqi #51362450);
+  transform-origin: 63% 0;
+}
+.santa-hat .puff::before {
+  content: "";
+  inset: 30%;
+  border-radius: 50%;
+  box-shadow:
+    -.3cqi -6cqi .4cqi #fffdf8, 3.3cqi -5cqi .35cqi #fff8eb,
+    5.8cqi -1.8cqi .3cqi #fcf0de, 5.9cqi 1.8cqi .45cqi #eee2cc,
+    3.6cqi 4.6cqi .4cqi #e1d2bd, .4cqi 6.1cqi .35cqi #ddcdb6,
+    -3.1cqi 5cqi .4cqi #ebdec7, -5.5cqi 2.5cqi .3cqi #f3e9d5,
+    -6cqi -1cqi .4cqi #fffaea, -4cqi -4.6cqi .3cqi white;
+}
+.santa-hat .puff::after {
+  content: "";
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(from 13deg, #fffcf42e 0deg 2deg, transparent 3deg 7deg),
+    radial-gradient(circle at 39% 32%, white 6%, #fff9ec 38%, #eadcc5 64%, transparent 73%);
+}
+.santa-hat .pin {
+  inset: 25% 25% auto auto;
+  width: 13%;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 .55cqi .5cqi #58140988);
+  transform: rotate(11deg);
+}
+.santa-hat .pin::before {
+  content: "";
+  inset: 2% -26% -18% 5%;
+  clip-path: polygon(5% 55%, 0 24%, 15% 27%, 8% 9%, 24% 16%, 22% 0, 49% 31%, 61% 61%, 82% 49%, 80% 60%, 100% 65%, 86% 76%, 98% 90%, 75% 87%, 72% 100%, 43% 84%);
+  background: linear-gradient(159deg, #70966a, #214d37 54%, #0b392c 66%, #3b7455 71%, #133d34);
+}
+.santa-hat .pin::after {
+  content: "";
+  clip-path: polygon(50% 0, 64% 32%, 100% 38%, 74% 63%, 81% 99%, 50% 81%, 18% 99%, 26% 63%, 0 38%, 36% 32%);
+  background: conic-gradient(from 0deg, #ed9f21 0 10%, #fff6ab 10% 20%, #d08413 20% 30%, #ffe379 30% 40%, #b76b14 40% 50%, #ffc444 50% 60%, #f69e1b 60% 70%, #fff3a1 70% 80%, #ffcf48 80% 90%, #fff5ad 90%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .santa-hat { animation: santa-settle .55s ease-out; }
+  .santa-hat .puff { animation: santa-bob .85s .18s ease-in-out; }
+  @keyframes santa-settle {
+    from { opacity: 0; transform: translateY(-13%) rotate(-12deg); }
+    62% { opacity: 1; transform: translateY(1.6%) rotate(2deg); }
+    82% { transform: translateY(-.7%) rotate(-1deg); }
+  }
+  @keyframes santa-bob {
+    25% { transform: rotate(21deg); }
+    58% { transform: rotate(-12deg); }
+    82% { transform: rotate(5deg); }
+  }
+}

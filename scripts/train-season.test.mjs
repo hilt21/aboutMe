@@ -21,20 +21,21 @@ test('an open page rechecks at the next Beijing midnight, not the visitor’s mi
   assert.equal(trainCalendar(Date.parse('2027-01-10T07:59:00-08:00')).untilMidnight, 60_000);
 });
 
-test('open tabs swap once per boundary and retire the previous train before mounting', context => {
+test('open tabs switch the avatar and train together once per seasonal boundary', context => {
   const previous = {window: globalThis.window, document: globalThis.document};
   const timers = new Map();
   globalThis.window = Object.assign(new EventTarget(), {
     setTimeout(callback, delay) { timers.set(callback, delay); return callback; },
     clearTimeout(callback) { timers.delete(callback); },
   });
-  globalThis.document = new EventTarget();
+  globalThis.document = Object.assign(new EventTarget(), {documentElement: {dataset: {}}});
   let now = Date.parse('2026-12-09T23:59:59+08:00');
   context.mock.method(Date, 'now', () => now);
   const events = [];
   try {
     const dispose = watchTrainSeason(christmas => {
       const name = christmas ? 'express' : 'regular';
+      assert.equal(document.documentElement.dataset.season, christmas ? 'christmas' : 'regular');
       events.push(name);
       return () => events.push('stop ' + name);
     });
@@ -49,6 +50,7 @@ test('open tabs swap once per boundary and retire the previous train before moun
     now = Date.parse('2027-01-11T00:00:00+08:00');
     document.dispatchEvent(new Event('visibilitychange'));
     dispose();
+    assert.equal(document.documentElement.dataset.season, undefined);
     window.dispatchEvent(new Event('pageshow'));
     assert.deepEqual(events.slice(3), ['stop express', 'regular', 'stop regular']);
     assert.equal(timers.size, 0);
