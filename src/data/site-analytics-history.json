@@ -443,8 +443,8 @@
       "pageViews": 1,
       "visits": 1,
       "sampleInterval": 1,
-      "state": "provisional",
-      "observedAt": "2026-12-11T21:04:42.677Z",
+      "state": "final",
+      "observedAt": "2026-12-12T08:50:41.542Z",
       "origin": "cloudflare-rum"
     },
     {
@@ -486,6 +486,15 @@
           "2026-12-10"
         ]
       }
+    },
+    {
+      "date": "2026-12-11",
+      "pageViews": 2,
+      "visits": 1,
+      "sampleInterval": 1,
+      "state": "provisional",
+      "observedAt": "2026-12-12T08:50:41.542Z",
+      "origin": "cloudflare-rum"
     }
   ]
 }
