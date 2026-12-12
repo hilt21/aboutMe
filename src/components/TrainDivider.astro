@@ -3,10 +3,13 @@
 </div>
 <script>
   import {mountLazyTrain} from '../lib/train/TrainBootstrap';
+  import {watchTrainSeason} from '../lib/train/TrainSeason';
   const el=document.querySelector<HTMLElement>('[data-train-divider]');
-  if(el) mountLazyTrain(
+  if(el) watchTrainSeason(christmas => mountLazyTrain(
     el,
-    async () => (await import('../lib/train/TrainScene')).mountTrain,
+    christmas
+      ? async () => (await import('../lib/train/ChristmasTrain')).loadChristmasTrain()
+      : async () => (await import('../lib/train/TrainScene')).mountTrain,
     async () => (await import('../lib/train/TrainFallback')).mountFallback,
-  );
+  ));
 </script>
