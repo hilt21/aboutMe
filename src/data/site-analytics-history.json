@@ -493,7 +493,16 @@
       "visits": 1,
       "sampleInterval": 1,
       "state": "provisional",
-      "observedAt": "2026-12-12T19:51:22.295Z",
+      "observedAt": "2026-12-13T13:12:22.549Z",
+      "origin": "cloudflare-rum"
+    },
+    {
+      "date": "2026-12-12",
+      "pageViews": 14,
+      "visits": 6,
+      "sampleInterval": 1,
+      "state": "provisional",
+      "observedAt": "2026-12-13T13:12:22.549Z",
       "origin": "cloudflare-rum"
     }
   ]
