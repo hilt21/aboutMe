@@ -2,22 +2,22 @@
   "schemaVersion": 2,
   "source": "cloudflare-web-analytics",
   "status": "ok",
-  "updatedAt": "2026-12-15T19:08:11.742Z",
-  "lastAttemptAt": "2026-12-15T19:08:11.742Z",
+  "updatedAt": "2026-12-16T00:32:34.871Z",
+  "lastAttemptAt": "2026-12-16T00:32:34.871Z",
   "error": null,
   "host": "hilt21.github.io",
   "path": "/aboutMe/",
   "period": {
-    "from": "2026-11-15",
-    "to": "2026-12-14",
+    "from": "2026-11-16",
+    "to": "2026-12-15",
     "timeZone": "UTC"
   },
   "totals": {
-    "pageViews": 88,
-    "visits": 62
+    "pageViews": 90,
+    "visits": 63
   },
   "coverage": {
-    "from": "2026-11-15",
+    "from": "2026-11-16",
     "expectedDays": 30,
     "knownDays": 30,
     "missingDays": 0,
@@ -25,13 +25,6 @@
   },
   "sampled": false,
   "daily": [
-    {
-      "date": "2026-11-15",
-      "pageViews": 1,
-      "visits": 1,
-      "sampleInterval": 1,
-      "state": "final"
-    },
     {
       "date": "2026-11-16",
       "pageViews": 4,
@@ -198,7 +191,7 @@
       "pageViews": 0,
       "visits": 0,
       "sampleInterval": null,
-      "state": "provisional"
+      "state": "final"
     },
     {
       "date": "2026-12-10",
@@ -219,7 +212,7 @@
       "pageViews": 14,
       "visits": 6,
       "sampleInterval": 1,
-      "state": "provisional"
+      "state": "final"
     },
     {
       "date": "2026-12-13",
@@ -234,21 +227,28 @@
       "visits": 1,
       "sampleInterval": 1,
       "state": "provisional"
+    },
+    {
+      "date": "2026-12-15",
+      "pageViews": 3,
+      "visits": 2,
+      "sampleInterval": 1,
+      "state": "provisional"
     }
   ],
   "cumulative": {
     "period": {
       "from": "2026-10-24",
-      "to": "2026-12-14",
+      "to": "2026-12-15",
       "timeZone": "UTC"
     },
     "totals": {
-      "pageViews": 340,
-      "visits": 262
+      "pageViews": 343,
+      "visits": 264
     },
     "coverage": {
-      "expectedDays": 52,
-      "knownDays": 52,
+      "expectedDays": 53,
+      "knownDays": 53,
       "missingDays": 0,
       "complete": true,
       "noEventDays": 4
