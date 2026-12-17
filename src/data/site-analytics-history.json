@@ -472,7 +472,7 @@
       "pageViews": 0,
       "visits": 0,
       "sampleInterval": null,
-      "state": "provisional",
+      "state": "final",
       "observedAt": "2026-12-11T21:04:42.677Z",
       "origin": "cloudflare-empty",
       "emptyEvidence": {
@@ -510,8 +510,8 @@
       "pageViews": 4,
       "visits": 0,
       "sampleInterval": 1,
-      "state": "provisional",
-      "observedAt": "2026-12-16T15:29:33.224Z",
+      "state": "final",
+      "observedAt": "2026-12-17T11:04:39.692Z",
       "origin": "cloudflare-rum"
     },
     {
@@ -520,7 +520,7 @@
       "visits": 1,
       "sampleInterval": 1,
       "state": "provisional",
-      "observedAt": "2026-12-16T15:29:33.224Z",
+      "observedAt": "2026-12-17T11:04:39.692Z",
       "origin": "cloudflare-rum"
     },
     {
@@ -529,7 +529,16 @@
       "visits": 2,
       "sampleInterval": 1,
       "state": "provisional",
-      "observedAt": "2026-12-16T15:29:33.224Z",
+      "observedAt": "2026-12-17T11:04:39.692Z",
+      "origin": "cloudflare-rum"
+    },
+    {
+      "date": "2026-12-16",
+      "pageViews": 4,
+      "visits": 3,
+      "sampleInterval": 1,
+      "state": "provisional",
+      "observedAt": "2026-12-17T11:04:39.692Z",
       "origin": "cloudflare-rum"
     }
   ]
