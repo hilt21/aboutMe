@@ -520,7 +520,7 @@
       "visits": 1,
       "sampleInterval": 1,
       "state": "provisional",
-      "observedAt": "2026-12-17T11:04:39.692Z",
+      "observedAt": "2026-12-17T13:10:40.259Z",
       "origin": "cloudflare-rum"
     },
     {
@@ -529,7 +529,7 @@
       "visits": 2,
       "sampleInterval": 1,
       "state": "provisional",
-      "observedAt": "2026-12-17T11:04:39.692Z",
+      "observedAt": "2026-12-17T13:10:40.259Z",
       "origin": "cloudflare-rum"
     },
     {
@@ -538,7 +538,7 @@
       "visits": 3,
       "sampleInterval": 1,
       "state": "provisional",
-      "observedAt": "2026-12-17T11:04:39.692Z",
+      "observedAt": "2026-12-17T13:10:40.259Z",
       "origin": "cloudflare-rum"
     }
   ]
