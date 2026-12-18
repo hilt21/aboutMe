@@ -1,7 +1,8 @@
 import locomotiveUrl from '../../assets/christmas-1225.svg?url';
 import {createChristmasScene} from './ChristmasScene';
 import {reducedMotion} from './MotionPreference';
-import {createScrollMotion} from './TrainAnimator';
+import '../../styles/christmas-wish.css';
+import {CYCLE_SECONDS, createScrollMotion} from './TrainAnimator';
 import type {TrainMount} from './TrainBootstrap';
 import {trainPhase} from './TrainState';
 
@@ -25,8 +26,50 @@ function mountChristmasTrain(host: HTMLElement, locomotive: HTMLImageElement) {
   let lastFrame = 0;
   let frame = 0;
 
-  function draw() {
-    host.dataset.trainX = scene.draw(elapsed).toFixed(2);
+  let closeWish: (() => void) | undefined;
+  const trigger = document.createElement('button');
+  trigger.type = 'button';
+  trigger.className = 'wish-trigger';
+  trigger.title = document.documentElement.lang.startsWith('zh')
+    ? '点击列车，画一棵圣诞树'
+    : 'Click the train to paint a Christmas tree';
+  trigger.setAttribute('aria-label', trigger.title);
+  trigger.setAttribute('aria-haspopup', 'dialog');
+  host.after(trigger);
+  trigger.onclick = async () => {
+    if (disposed || closeWish || trigger.hasAttribute('aria-busy')) return;
+    trigger.setAttribute('aria-busy', 'true');
+    try {
+      const {openWish} = await import('./ChristmasWish');
+      if (disposed || !host.isConnected) return;
+      const launch = elapsed;
+      // Bring the same locomotive into view behind the opaque card for its return.
+      const arrival = launch + CYCLE_SECONDS - (launch % CYCLE_SECONDS) + 3.15;
+      closeWish = openWish(media, () => {
+        const rect = canvas.getBoundingClientRect();
+        const anchor = scene.starAnchor(elapsed);
+        return {x: rect.left + anchor.x, y: rect.top + anchor.y};
+      }, time => {
+        elapsed = time < 1.16 ? launch + time * .78 : arrival + (time - 9.1) * .86;
+        draw(true);
+      }, () => {
+        closeWish = undefined;
+        if (!disposed) {
+          draw();
+          update();
+          trigger.focus({preventScroll: true});
+        }
+      });
+      update();
+    } catch (error) {
+      console.warn('Christmas card unavailable', error);
+    } finally {
+      trigger.removeAttribute('aria-busy');
+    }
+  };
+
+  function draw(sendingStar = false) {
+    host.dataset.trainX = scene.draw(elapsed, sendingStar).toFixed(2);
     host.dataset.trainTime = elapsed.toFixed(2);
   }
 
@@ -52,7 +95,7 @@ function mountChristmasTrain(host: HTMLElement, locomotive: HTMLImageElement) {
   function update() {
     cancelAnimationFrame(frame);
     lastFrame = 0;
-    const phase = trainPhase(visible, document.hidden, reducedMotion(media), disposed);
+    const phase = trainPhase(visible && !closeWish, document.hidden, reducedMotion(media), disposed);
     host.dataset.train = phase;
     if (phase === 'running') frame = requestAnimationFrame(tick);
   }
@@ -65,7 +108,7 @@ function mountChristmasTrain(host: HTMLElement, locomotive: HTMLImageElement) {
     if (disposed || !host.clientWidth || host.clientWidth === width) return;
     width = host.clientWidth;
     margin = scene.resize(width);
-    draw();
+    draw(Boolean(closeWish));
   });
   intersection.observe(host);
   resize.observe(host);
@@ -75,6 +118,8 @@ function mountChristmasTrain(host: HTMLElement, locomotive: HTMLImageElement) {
 
   return () => {
     disposed = true;
+    closeWish?.();
+    trigger.remove();
     update();
     intersection.disconnect();
     resize.disconnect();
