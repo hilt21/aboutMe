@@ -1,6 +1,6 @@
 # Lu Tao · Engineering × AI
 
-A bilingual professional profile with mechanical engineering and railway braking experience, a Project Atlas entry, visible Codex/GitHub practice calendars, and a continuously animated miniature train on a sticky rail.
+A bilingual professional profile with mechanical engineering and railway braking experience, a Project Atlas entry, visible Codex/GitHub practice calendars, and a miniature railway on a sticky rail.
 
 GitHub Pages target: https://hilt21.github.io/aboutMe/
 
@@ -31,17 +31,21 @@ see [retry policy and failure records](docs/project-metadata-retries.md).
 
 From December 10 through January 10 inclusive (Beijing time, UTC+8), both
 routes lazy-load the Canvas 2D Christmas Express No. 1225 and show a CSS
-Santa hat over the original portrait. The same seasonal mount enables a button
-over the train. Clicking it loads the Three.js greeting on demand. The tree
-stays lit until the next click sends the star via the hat back to the train.
-Escape closes the card immediately. Reduced motion shows a still greeting.
-The card uses a 2D brush if WebGL 2 is unavailable.
+Santa hat over the original portrait. The train makes one constant-speed pass,
+leaving a red present in the snow beneath the station sign. Once the gift
+lands, hovering near it lifts the lid. Clicking or tapping the rail or
+activating the button with a keyboard loads the Three.js greeting on demand.
+The finished tree stays lit until the next activation sends the star via
+the hat back to the present. The gift can be reopened without another train
+pass. Escape closes the card immediately. Reduced motion starts with a
+delivered gift and shows a still greeting. The card uses a 2D brush if
+WebGL 2 is unavailable.
 The browser checks the season at load, Beijing midnight and when the tab
-returns. No scheduled build is required. The same rail, scroll/pointer motion,
-visibility and reduced-motion rules apply. If the seasonal module, locomotive
+returns. No scheduled build is required. The same rail and visibility
+rules apply. If the seasonal module, locomotive
 image or canvas is unavailable, the existing SVG train is the fallback.
 
-Three.js primitives, a transparent orthographic scene, ten-second cruise, scroll/pointer acceleration, visibility pausing and reduced-motion support. One train stays mounted while its rail sticks and releases; compact navigation appears below it. SVG is the fallback, including when the WebGL context is lost. Browser QA includes WebGL rendering in the in-app Chromium browser; physical-device rendering and Safari remain untested. See [interaction contract](docs/profile-preview.md), [state contracts and fault-injection checklist](docs/state-contracts.md), and [acceptance evidence](docs/profile-full-page.md).
+Outside the season, the regular Three.js train retains its ten-second cruise, scroll/pointer acceleration, visibility pausing and reduced-motion support. One train stays mounted while its rail sticks and releases; compact navigation appears below it. SVG is the fallback, including when the WebGL context is lost. Browser QA includes WebGL rendering in the in-app Chromium browser; physical-device rendering and Safari remain untested. See [interaction contract](docs/profile-preview.md), [state contracts and fault-injection checklist](docs/state-contracts.md), and [acceptance evidence](docs/profile-full-page.md).
 
 Font notices are retained in `public/fonts/licenses`. Astro and Three.js retain upstream licenses. The portrait is a user-approved asset and is not offered for reuse. This repository uses its optimized WebP; the original upload is not included.
 

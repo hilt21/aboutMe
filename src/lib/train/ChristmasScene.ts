@@ -1,4 +1,4 @@
-import {CYCLE_SECONDS as cycle} from './TrainAnimator';
+import {snowStation} from './SnowStation';
 
 type Ink = string | CanvasGradient;
 
@@ -6,11 +6,12 @@ export function createChristmasScene(canvas: HTMLCanvasElement, locomotive: HTML
   const context = canvas.getContext('2d');
   if (!context) throw new Error('Canvas 2D unavailable');
   const brush = context;
+  const station = snowStation(brush);
+  const dropAt = 4.9;
+  let speed = 0;
   const horizon = 67;
   const treeScale = .685;
   const paths = new Map<string, Path2D>();
-  const launch = 5.2;
-  const landing = 7.7;
   const margin = 96;
   const tipOffset = 91;
   const tau = 2 * Math.PI;
@@ -91,14 +92,6 @@ export function createChristmasScene(canvas: HTMLCanvasElement, locomotive: HTML
     brush.scale(size, size);
     paint('M0-1.3 Q.07-.1 .85 0 Q.07.1 0 1.3 Q-.07.1-.85 0 Q-.07-.1 0-1.3Z', color);
     brush.restore();
-  }
-
-  function distance(time: number) {
-    const approach = (width * .59 + margin - tipOffset) / (launch - 1);
-    const departure = (width * .41 + margin + tipOffset - .7 * approach) / (8.18 - launch - .7);
-    const after = Math.max(0, time - launch);
-    const boost = after < 1.4 ? after * after / 2.8 : after - .7;
-    return approach * (time - 1) + (departure - approach) * boost;
   }
 
   function fir(center: number, ground: number, height: number, opacity: number, lit = 0) {
@@ -237,23 +230,22 @@ export function createChristmasScene(canvas: HTMLCanvasElement, locomotive: HTML
   function village(time: number, tip: number) {
     brush.drawImage(horizonLayer, 0, -skyHeight, width, canvas.height / density);
     const scale = .84;
-    const fade = 1 - ease((time - 9.12) / .86);
-    for (const [position, height, blue] of [[.117, 1, false],[.438, .73, true],[.663, .88, true]] as const) {
+    for (const [position, height, blue] of [[.117, 1, false],[.327, .73, true],[.663, .88, true]] as const) {
       const left = width * position;
-      const lit = ease((tip - left + 8) / 27) * fade;
+      const lit = ease((tip - left + 8) / 27);
       chalet(left, scale * height, lit, time, blue, position === .663);
     }
-    for (const [position, height] of [[.195, 59], [.368, 39], [.713, 46], [.972, 32]]) {
+    for (const [position, height] of [[.195, 59], [.386, 39], [.713, 46], [.972, 32]]) {
       const left = position * width;
-      fir(left, -6, height * scale, .94, ease((tip - left + 8) / 30) * fade);
+      fir(left, -6, height * scale, .94, ease((tip - left + 8) / 30));
     }
     if (width > 760) {
-      for (const [position, height] of [[.08, 31], [.305, 51], [.59, 46], [.79, 38], [.938, 47]]) {
+      for (const [position, height] of [[.08, 31], [.263, 51], [.59, 46], [.79, 38], [.938, 47]]) {
         const left = position * width;
-        fir(left, -6, height, .78, ease((tip - left + 6) / 35) * fade);
+        fir(left, -6, height, .78, ease((tip - left + 6) / 35));
       }
     }
-    christmasTree(time);
+    christmasTree(time, (tip - treeBase) / speed);
     brush.beginPath();
     brush.moveTo(0, 0);
     for (let left = 0; left <= width + 2; left += 2) {
@@ -264,22 +256,20 @@ export function createChristmasScene(canvas: HTMLCanvasElement, locomotive: HTML
     brush.fill();
     brush.save();
     brush.scale(1, .16);
-    for (const position of [.117, .438, .663]) {
+    for (const position of [.117, .327, .663]) {
       const left = width * position;
-      halo(left, -38, 27 * scale, '#ffc260', .56 * ease((tip - left) / 30) * fade);
+      halo(left, -38, 27 * scale, '#ffc260', .56 * ease((tip - left) / 30));
     }
     brush.restore();
     line(0, .55, width, .55, '#758789', 1.15);
     line(0, 1.7, width, 1.7, '#b8c7c5', .85);
   }
 
-  function christmasTree(time: number) {
-    const since = time - landing;
-    const fade = 1 - ease((time - 9.5) / .5);
+  function christmasTree(time: number, since: number) {
     brush.save();
     brush.translate(treeBase, 0);
     brush.scale(treeScale, treeScale);
-    halo(0, -38, 55, '#ffd169', ease(since * 2) * fade * .68);
+    halo(0, -38, 55, '#ffd169', ease(since * 2) * .68);
     line(0, -4, 0, -62, '#815031', 5.3);
     for (let tier = 0; tier < 5; tier++) {
       brush.save();
@@ -293,7 +283,7 @@ export function createChristmasScene(canvas: HTMLCanvasElement, locomotive: HTML
       paint('M0-36Q-6-25-24-14L-21-14Q-25-10-30-9Q-26-6-21-8Q-18-10-14-9Q-8-6-4-9L0-8Q6-5 10-10Q15-7 20-9L23-9Q28-7 30-9Q21-16 18-20L20-18Q8-24 0-36Z','#bad6d2');
       paint('M0-36Q-5-27-23-14L-19-15Q-21-12-28-10Q-22-11-16-14Q-13-9-7-11L-4-13Q0-9 6-11L9-14Q15-9 19-13L27-11Q14-19 0-36Z','#f5fcfa');
       brush.restore();
-      const amount = ease((since - (4 - tier) * .095) / .23) * fade;
+      const amount = ease((since - (4 - tier) * .095) / .23);
       const count = 10 - tier * 2;
       const edge = reach * .83;
       brush.beginPath();
@@ -331,7 +321,7 @@ export function createChristmasScene(canvas: HTMLCanvasElement, locomotive: HTML
     }
     if (since > 0) {
       for (let index = 0; index < 9; index++) {
-        const size = Math.max(0, Math.sin(since * 4 + index * 2.7)) * ease(since * 3) * fade;
+        const size = Math.max(0, Math.sin(since * 4 + index * 2.7)) * ease(since * 3);
         if (size > .01) {
           const height = noise(index) * 51;
           sparkle((noise(index + 9) - .5) * (57 - height * .7), -16 - height, 3.2 * size, '#fffdc4');
@@ -339,72 +329,6 @@ export function createChristmasScene(canvas: HTMLCanvasElement, locomotive: HTML
       }
     }
     brush.restore();
-  }
-
-  function starPath(portion: number) {
-    const start = width * .59;
-    const startLevel = -driftHeight(start) - 5;
-    const level = -83 * treeScale;
-    const rest = 1 - portion;
-    return [
-      start + (treeBase - start) * (1 - rest ** 2.15),
-      rest ** 3 * startLevel - 3 * portion * rest * horizon * 1.05 + level * portion ** 3
-    ];
-  }
-
-  function shootingStar(time: number) {
-    if (time < launch - .36) return;
-    const progress = (time - launch) / (landing - launch);
-    const fade = 1 - ease((time - 9.5) / .5);
-    const [left, top] = starPath(clamp(progress));
-    if (progress < 0) {
-      const tip = distance(time) - margin + tipOffset;
-      halo(tip, -14, 21, '#ffc31e', ease(1 + (time - launch) / .36));
-      return;
-    }
-    if (progress < 1.29) {
-      for (let index = 1; index <= 46; index++) {
-        const age = index / 46;
-        const portion = progress - age * .29;
-        if (portion < 0 || portion > 1) continue;
-        const [trail, level] = starPath(portion);
-        const drift = age * 13 * treeScale;
-        const size = (1 - age) * treeScale;
-        brush.globalAlpha = 1 - age;
-        oval(trail, level, 2 * size, 2 * size, '#ffe99f');
-        oval(trail, level, .8 * size, .8 * size, '#fffce4');
-        const side = trail + drift * (noise(index + 8) - .5);
-        const rise = level + drift * (noise(index) * 1.6 - .5);
-        if (index % 5 === 0) sparkle(side, rise, size * 3.1, '#fff1a7');
-        else oval(side, rise, .97 * size, .97 * size, '#eb9f11');
-      }
-    }
-    brush.globalAlpha = fade;
-    const burst = ease((time - landing) / .62);
-    const flash = Math.sin(burst * Math.PI);
-    const size = (1 + flash * .25 + .04 * Math.sin(time * tau)) * treeScale * ease(progress * 10);
-    const space = 72 + top;
-    halo(left, top, Math.min(space, 25 * treeScale * (1 + flash * .46)), '#ffbd29', .88);
-    halo(left, top, Math.min(space, 13 * treeScale), '#fff8a2');
-    if (flash > 0) {
-      for (let index = 0; index < 12; index++) {
-        const angle = tau * index / 12;
-        const reach = (7 + (16 + noise(index) * 9) * burst) * treeScale;
-        const point = left + Math.cos(angle) * reach;
-        const level = top + Math.sin(angle) * reach;
-        halo(point, level, 4 * treeScale, '#ffd052', flash);
-        sparkle(point, level, (1 + noise(index) * 2.7) * flash * treeScale, '#fffcd0');
-      }
-    }
-    brush.save();
-    brush.translate(left, top);
-    brush.rotate(-tau * (1 - ease(progress)));
-    brush.scale(size, size);
-    paint('M0-9.6L2.8-3.2 9.5-2.6 4.3 2 5.8 8.6 0 5.1-5.8 8.6-4.3 2-9.5-2.6-2.8-3.2Z','#ffdb49','#c17913',1.1);
-    paint('M0 0V-9.5L-2.8-3.2ZM0 0L9.4-2.6 2.8-3.2ZM0 0L-9.4-2.6-4.3 2ZM0 0L-5.8 8.6 0 5.1ZM0 0L5.8 8.6 4.3 2Z','#fffaac');
-    sparkle(-.9, -.8, 3.1, '#fffdf0');
-    brush.restore();
-    brush.globalAlpha = 1;
   }
 
   function flakes(time: number, inFront: boolean) {
@@ -471,7 +395,7 @@ export function createChristmasScene(canvas: HTMLCanvasElement, locomotive: HTML
     brush.restore();
 
     brush.save();
-    brush.translate(-39.6, -29.1 + swing * .87);
+    brush.translate(-39.6, -29.1 + swing * .87 - 2.8 * station.warm);
     brush.rotate(.14 * swing);
     paint('M-1-2Q-6-5-6-11M-4.3-5.4Q-9-7-8.6-9.3M-5.5-8Q-3.8-8.6-4-10.7M1-2Q5-5 5-11M4-6Q8-7 7.3-10M4.5-8Q2-9 2.8-10',null,'#60361c',1.42);
     paint('M-3-3Q-6-7-9-5Q-8-1-4-1M4-3Q6-7 9-5Q8-1 4-1', '#c07c41','#744028',.7);
@@ -529,7 +453,7 @@ export function createChristmasScene(canvas: HTMLCanvasElement, locomotive: HTML
     halo(69,-31,21,'#ffb32c',.7);
     halo(69,-31,9,'#ffed96');
     brush.drawImage(locomotive, -78, -66, 174, 68);
-    halo(8,-36,14,'#ffbd43',.31 + .13 * Math.cos(time * Math.PI));
+    halo(8,-36,14,'#ffbd43',.31 + .13 * Math.cos(time * Math.PI) + .46 * station.warm);
     for (const bulb of [-65,-54,-44,-33]) light(bulb,-38.2,.86,.9);
     light(68.8,-31.5,1.88,.85);
     clockwork(travel);
@@ -555,8 +479,7 @@ export function createChristmasScene(canvas: HTMLCanvasElement, locomotive: HTML
 
   function snowpack(tip: number, time: number) {
     for (const drift of drifts) {
-      const age = time - drift.lastPass + (tip < drift.position ? cycle : 0);
-      drift.cover = ease((age - .22) / 3.8);
+      drift.cover = tip < drift.position ? 1 : ease((time - drift.lastPass - .22) / 3.8);
     }
     const ice = brush.createLinearGradient(0, -10, 0, 2.25);
     ice.addColorStop(0, '#f9feff');
@@ -614,29 +537,39 @@ export function createChristmasScene(canvas: HTMLCanvasElement, locomotive: HTML
     brush.restore();
   }
 
-  function draw(elapsed: number, sendingStar = false) {
+  function draw(time: number, dt: number, still: boolean, hover: boolean, unwrap: number) {
     brush.setTransform(density, 0, 0, density, 0, 0);
     brush.clearRect(0, 0, width, skyHeight + 20);
     brush.translate(0, skyHeight);
     brush.lineCap = 'round';
     brush.lineJoin = 'round';
-    const time = elapsed % cycle;
-    const travel = distance(time);
+    const travel = time * speed;
     const center = travel - margin;
     const tip = center + tipOffset;
     village(time, tip);
     flakes(time, false);
+    station.update(time - dropAt, dt, still, hover, unwrap);
+    brush.save();
+    brush.scale(1 / scale, 1 / scale);
+    station.draw();
+    brush.restore();
     const depth = snowpack(tip, time);
     if (tip > -60 && center < width + 80) engine(center, time, travel);
     spray(tip, time, depth);
+    brush.save();
+    brush.scale(1 / scale, 1 / scale);
+    station.parcel(center * scale, scale);
+    brush.restore();
     flakes(time, true);
-    if (!sendingStar) shootingStar(time);
     return center * scale;
   }
 
   function resize(pixels: number) {
     scale = pixels < 600 ? .66 : .82;
+    station.resize(pixels);
     width = pixels / scale;
+    // A single uniform pass. The back edge of the wagon clears the sign at dropAt.
+    speed = (margin + 79 + (station.star.x - 4) / scale) / dropAt;
     skyHeight = 80 / scale;
     treeBase = width * .87;
     const height = 92;
@@ -651,24 +584,20 @@ export function createChristmasScene(canvas: HTMLCanvasElement, locomotive: HTML
     horizonLayer.width = canvas.width;
     horizonLayer.height = canvas.height;
     horizonLayer.getContext('2d')!.drawImage(canvas, 0, 0);
-    let lastPass = 1;
     drifts = Array.from({length:Math.ceil(width) + 1}, (_, position) => {
-      while (distance(lastPass) - margin - 73 < position) lastPass += .001;
+      const lastPass = (position + margin - tipOffset) / speed;
       return {
         position, lastPass, cover: 0,
         edge: .95 * Math.sin(position * .17) + .55 * Math.cos(position * .5),
         height: driftHeight(position) + 2.25
       };
     });
-    return margin * scale;
   }
 
-  // Coordinates in the existing train canvas, including when the engine is offstage.
-  function starAnchor(elapsed: number) {
-    const x = distance(elapsed % cycle) - margin + 69;
-    if (x < 0 || x > width) return {x: treeBase * scale, y: (skyHeight - 83 * treeScale) * scale};
-    return {x: x * scale, y: (skyHeight - 31) * scale};
+  function starAnchor() {
+    const {x,y} = station.star;
+    return {x, y: 80 + y};
   }
 
-  return {resize, draw, starAnchor};
+  return {resize, draw, starAnchor, station};
 }
