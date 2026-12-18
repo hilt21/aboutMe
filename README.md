@@ -31,7 +31,11 @@ see [retry policy and failure records](docs/project-metadata-retries.md).
 
 From December 10 through January 10 inclusive (Beijing time, UTC+8), both
 routes lazy-load the Canvas 2D Christmas Express No. 1225 and show a CSS
-Santa hat over the original portrait. Both use the same season check.
+Santa hat over the original portrait. The same seasonal mount enables a button
+over the train. Clicking it loads the Three.js greeting on demand. The tree
+stays lit until the next click sends the star via the hat back to the train.
+Escape closes the card immediately. Reduced motion shows a still greeting.
+The card uses a 2D brush if WebGL 2 is unavailable.
 The browser checks the season at load, Beijing midnight and when the tab
 returns. No scheduled build is required. The same rail, scroll/pointer motion,
 visibility and reduced-motion rules apply. If the seasonal module, locomotive

@@ -614,7 +614,7 @@ export function createChristmasScene(canvas: HTMLCanvasElement, locomotive: HTML
     brush.restore();
   }
 
-  function draw(elapsed: number) {
+  function draw(elapsed: number, sendingStar = false) {
     brush.setTransform(density, 0, 0, density, 0, 0);
     brush.clearRect(0, 0, width, skyHeight + 20);
     brush.translate(0, skyHeight);
@@ -630,7 +630,7 @@ export function createChristmasScene(canvas: HTMLCanvasElement, locomotive: HTML
     if (tip > -60 && center < width + 80) engine(center, time, travel);
     spray(tip, time, depth);
     flakes(time, true);
-    shootingStar(time);
+    if (!sendingStar) shootingStar(time);
     return center * scale;
   }
 
@@ -663,5 +663,12 @@ export function createChristmasScene(canvas: HTMLCanvasElement, locomotive: HTML
     return margin * scale;
   }
 
-  return {resize, draw};
+  // Coordinates in the existing train canvas, including when the engine is offstage.
+  function starAnchor(elapsed: number) {
+    const x = distance(elapsed % cycle) - margin + 69;
+    if (x < 0 || x > width) return {x: treeBase * scale, y: (skyHeight - 83 * treeScale) * scale};
+    return {x: x * scale, y: (skyHeight - 31) * scale};
+  }
+
+  return {resize, draw, starAnchor};
 }
