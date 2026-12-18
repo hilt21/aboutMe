@@ -9,7 +9,7 @@ test('no elapsed time can start the return, even across a long background pause'
   assert.ok(readyAt < returnAt);
 });
 
-test('the explicit return passes the hat before ending at the locomotive', () => {
+test('the explicit return passes the hat before ending at the gift', () => {
   assert.ok(advanceWish(returnAt, 1) < 10.15);
   assert.ok(advanceWish(returnAt, 1.3) > 10.15);
   assert.equal(advanceWish(returnAt, 10), endAt);

@@ -44,10 +44,8 @@
   <path d="M-47-37q0 6 3 9l2-9M-32-37q0 6-2 8l-3-8" fill="#b63029"/>
   <path d="M-47-23h15" stroke="url(#brass)" stroke-width="1.5"/>
   <path d="M-67-43v-6h37v6" fill="#84281a"/>
-  <use href="#gift" transform="translate(-47 -46) scale(1.16 1.15)" color="#cc202a"/>
-  <use href="#gift" transform="translate(-61 -45) rotate(-8) scale(.95 .83)" color="#136359" style="--ribbon:#fddd94"/>
-  <use href="#gift" transform="translate(-35 -45) rotate(7) scale(.85 .78)" color="#f4b243" style="--ribbon:#ba1b1e"/>
-  <path d="M-52-56h.6m-.6 3h.6m-.6 3h.6" stroke="#ffeeaa" stroke-linecap="round" stroke-width="1"/>
+  <use href="#gift" transform="translate(-43 -45) rotate(-8) scale(.76 .75)" color="#136359" style="--ribbon:#fddd94"/>
+  <use href="#gift" transform="translate(-33 -45) rotate(7) scale(.73 .7)" color="#f4b243" style="--ribbon:#ba1b1e"/>
   <path fill="#354244" d="M-73-18h50v5h-50zM-73-44h49v4h-49z"/>
   <path d="M-73-44h49" stroke="#5e7175" stroke-width="1.2"/>
   <path fill="#bdced4" d="M-73-44q7-4 15-3h27q5 0 7 3l-1 2h-37l-3 1-3-1h-5z"/>

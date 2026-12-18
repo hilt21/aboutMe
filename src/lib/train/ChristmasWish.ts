@@ -145,14 +145,14 @@ export function openWish(
   send.className = 'wish-send';
   send.type = 'button';
   send.hidden = true;
-  send.textContent = zh ? '点击画面，送金星回列车' : 'Tap anywhere to send the star back to the train';
+  send.textContent = zh ? '点击画面，送金星回礼盒' : 'Tap anywhere to return the star to the gift';
   const portrait = document.querySelector<HTMLElement>('.holiday-portrait')!;
   const original = portrait.querySelector<HTMLElement>('.puff')!;
   let puff = original;
   let cameo: HTMLElement | undefined;
   dialog.append(sheet, canvas, light, greeting, send);
   let W: number, H: number, unit: number, y0: number;
-  function headlight() {
+  function parcelLight() {
     const {x, y} = anchor();
     return point(x, y);
   }
@@ -384,7 +384,7 @@ export function openWish(
     group.add(stroke);
     scene.add(group, stars, snow);
   }
-  const start = headlight();
+  const start = parcelLight();
   function resize() {
     printPaper(paper);
     // When the sticky rail has scrolled past the portrait, show its hat for the return.
@@ -462,7 +462,7 @@ export function openWish(
         hat,
         (t - 9.22) / 0.93,
       );
-    const end = headlight();
+    const end = parcelLight();
     return bez(
       hat,
       point(hat.x + 46, Math.max(14, hat.y - 82)),
