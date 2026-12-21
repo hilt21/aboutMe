@@ -1,46 +1,11 @@
 {
   "schemaVersion": 1,
   "source": "github-public",
-  "updatedAt": "2026-12-19T13:16:12.576Z",
-  "lastAttemptAt": "2026-12-20T13:06:04.196Z",
-  "status": "stale",
-  "error": "Source returned HTTP 403",
+  "updatedAt": "2026-12-21T00:25:50.296Z",
+  "lastAttemptAt": "2026-12-21T00:25:50.296Z",
+  "status": "ok",
+  "error": null,
   "calendar": [
-    {
-      "date": "2025-12-14",
-      "level": 0,
-      "count": 0
-    },
-    {
-      "date": "2025-12-15",
-      "level": 0,
-      "count": 0
-    },
-    {
-      "date": "2025-12-16",
-      "level": 0,
-      "count": 0
-    },
-    {
-      "date": "2025-12-17",
-      "level": 0,
-      "count": 0
-    },
-    {
-      "date": "2025-12-18",
-      "level": 0,
-      "count": 0
-    },
-    {
-      "date": "2025-12-19",
-      "level": 0,
-      "count": 0
-    },
-    {
-      "date": "2025-12-20",
-      "level": 0,
-      "count": 0
-    },
     {
       "date": "2025-12-21",
       "level": 0,
@@ -943,7 +908,7 @@
     },
     {
       "date": "2026-06-19",
-      "level": 1,
+      "level": 2,
       "count": 10
     },
     {
@@ -998,7 +963,7 @@
     },
     {
       "date": "2026-06-30",
-      "level": 1,
+      "level": 2,
       "count": 10
     },
     {
@@ -1508,7 +1473,7 @@
     },
     {
       "date": "2026-10-10",
-      "level": 1,
+      "level": 2,
       "count": 10
     },
     {
@@ -1558,7 +1523,7 @@
     },
     {
       "date": "2026-10-20",
-      "level": 1,
+      "level": 2,
       "count": 10
     },
     {
@@ -1593,7 +1558,7 @@
     },
     {
       "date": "2026-10-27",
-      "level": 1,
+      "level": 2,
       "count": 10
     },
     {
@@ -1688,7 +1653,7 @@
     },
     {
       "date": "2026-11-15",
-      "level": 1,
+      "level": 2,
       "count": 10
     },
     {
@@ -1860,8 +1825,18 @@
       "date": "2026-12-19",
       "level": 1,
       "count": 1
+    },
+    {
+      "date": "2026-12-20",
+      "level": 1,
+      "count": 4
+    },
+    {
+      "date": "2026-12-21",
+      "level": 1,
+      "count": 1
     }
   ],
-  "totalContributions": 966,
+  "totalContributions": 971,
   "repositories": 57
 }
