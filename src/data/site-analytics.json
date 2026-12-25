@@ -2,22 +2,22 @@
   "schemaVersion": 2,
   "source": "cloudflare-web-analytics",
   "status": "ok",
-  "updatedAt": "2026-12-24T13:00:43.545Z",
-  "lastAttemptAt": "2026-12-24T13:00:43.545Z",
+  "updatedAt": "2026-12-25T11:39:35.696Z",
+  "lastAttemptAt": "2026-12-25T11:39:35.696Z",
   "error": null,
   "host": "hilt21.github.io",
   "path": "/aboutMe/",
   "period": {
-    "from": "2026-11-24",
-    "to": "2026-12-23",
+    "from": "2026-11-25",
+    "to": "2026-12-24",
     "timeZone": "UTC"
   },
   "totals": {
     "pageViews": 100,
-    "visits": 56
+    "visits": 54
   },
   "coverage": {
-    "from": "2026-11-24",
+    "from": "2026-11-25",
     "expectedDays": 30,
     "knownDays": 30,
     "missingDays": 0,
@@ -25,13 +25,6 @@
   },
   "sampled": false,
   "daily": [
-    {
-      "date": "2026-11-24",
-      "pageViews": 4,
-      "visits": 4,
-      "sampleInterval": 1,
-      "state": "final"
-    },
     {
       "date": "2026-11-25",
       "pageViews": 2,
@@ -219,7 +212,7 @@
       "pageViews": 3,
       "visits": 1,
       "sampleInterval": 1,
-      "state": "provisional"
+      "state": "final"
     },
     {
       "date": "2026-12-22",
@@ -234,21 +227,28 @@
       "visits": 2,
       "sampleInterval": 1,
       "state": "provisional"
+    },
+    {
+      "date": "2026-12-24",
+      "pageViews": 4,
+      "visits": 2,
+      "sampleInterval": 1,
+      "state": "provisional"
     }
   ],
   "cumulative": {
     "period": {
       "from": "2026-10-24",
-      "to": "2026-12-23",
+      "to": "2026-12-24",
       "timeZone": "UTC"
     },
     "totals": {
-      "pageViews": 388,
-      "visits": 281
+      "pageViews": 392,
+      "visits": 283
     },
     "coverage": {
-      "expectedDays": 61,
-      "knownDays": 61,
+      "expectedDays": 62,
+      "knownDays": 62,
       "missingDays": 0,
       "complete": true,
       "noEventDays": 4
