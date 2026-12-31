@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "source": "github-public",
   "updatedAt": "2026-12-31T03:45:02.047Z",
-  "lastAttemptAt": "2026-12-31T03:45:02.047Z",
-  "status": "ok",
-  "error": null,
+  "lastAttemptAt": "2026-12-31T07:13:39.629Z",
+  "status": "stale",
+  "error": "Source returned HTTP 403",
   "calendar": [
     {
       "date": "2025-12-28",
