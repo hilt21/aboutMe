@@ -646,7 +646,7 @@
       "visits": 1,
       "sampleInterval": 1,
       "state": "provisional",
-      "observedAt": "2026-12-31T07:13:41.692Z",
+      "observedAt": "2026-12-31T12:30:32.983Z",
       "origin": "cloudflare-rum"
     },
     {
@@ -655,7 +655,7 @@
       "visits": 1,
       "sampleInterval": 1,
       "state": "provisional",
-      "observedAt": "2026-12-31T07:13:41.692Z",
+      "observedAt": "2026-12-31T12:30:32.983Z",
       "origin": "cloudflare-rum"
     }
   ]
