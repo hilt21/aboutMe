@@ -45,8 +45,8 @@ The original October 28 figure was 6/2; the newer unsampled snapshot yielded
 - Older days: `final`, never overwritten by later Cloudflare estimates.
 - No observation: `missing` with null counters; older-than-Beacon days:
   `outside` with null counters.
-- Only known days contribute to public totals. Missing days receive a
-  visible count and totals become lower bounds, prefixed `≥`. The seven-day
+- Only known days contribute to public totals. The footer omits coverage
+  labels and displays plain counts. The seven-day
   trend is broken at missing days.
 - Stored history survives beyond the rolling 30-day display window.
 
@@ -105,8 +105,8 @@ The footer now uses `cumulative.totals` from canonical recorded history, from
 `period`, `totals`, `coverage` and `daily` fields remain unchanged for consumers.
 The seven-day sparkline still uses the last seven entries of `daily`. The
 cumulative coverage counts all eligible days, including corroborated zero-event
-days, and identifies missing days across the full history. Incomplete cumulative
-counts retain a lower-bound prefix. No extra API queries, credentials, history
+days, and identifies missing days across the full history. Incomplete totals
+remain lower bounds internally. No extra API queries, credentials, history
 rewrites or schedules are introduced. The public build manifest exposes the
 cumulative period and coverage. Recent provisional values may still be corrected;
 cumulative values are recorded counts, not a guarantee of monotonicity or unique people.

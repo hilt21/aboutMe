@@ -87,13 +87,12 @@ only telemetry source. No credential is exposed to browsers.
   host controls can establish a zero **recorded-event** day, not proof of zero
   actual visits. Failed, sampled or uncorroborated responses stay missing.
   The public 7-day trend never bridges a missing day.
-- Totals sum available verified records. Missing days are explicitly
-  reported, and a `≥` sign marks totals as lower bounds when necessary.
+- Totals sum available verified records. The footer shows plain counts.
   The cumulative heading states its start date; unknown days are never silently zero.
 - The full daily history is retained beyond the 30-day rolling window. The
   snapshot retains its existing rolling fields and adds a `cumulative` summary
-  derived from the entire eligible history. The footer uses cumulative coverage
-  for lower-bound and no-event annotations; the sparkline remains seven days.
+  derived from the entire eligible history. Coverage stays in the snapshot.
+  The sparkline remains seven days.
   The build manifest exposes cumulative period and coverage alongside rolling metadata.
 
 The same GitHub Pages workflow refreshes only telemetry daily at 04:20 UTC.

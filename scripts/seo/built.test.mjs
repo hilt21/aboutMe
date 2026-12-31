@@ -78,8 +78,10 @@ for(const locale of ['en','zh'])test(locale+': Site Insights presents cumulative
  const text=n=>n.nodeName==='#text'?n.value:(n.childNodes??[]).map(text).join('');
  const metrics=descendants.filter(n=>n.tagName==='strong').map(text);
  const expected=analytics.cumulative.totals;
- const prefix=analytics.cumulative.coverage.missingDays?'≥':'';
- assert.deepEqual(metrics,expected?[prefix+expected.visits.toLocaleString('en-US'),prefix+expected.pageViews.toLocaleString('en-US')]:[]);
+ assert.doesNotMatch(text(section),/≥|recorded data only|missing days|no-event days|GAPS|仅已记录数据|天缺失|天无记录|有缺口/i);
+ assert.ok(text(section).includes(locale==='zh'?'Cloudflare 网站分析':'Cloudflare Web Analytics'));
+ assert.ok(text(section).includes(locale==='zh'?'更新于 ':'Updated '));
+ assert.deepEqual(metrics,expected?[expected.visits.toLocaleString('en-US'),expected.pageViews.toLocaleString('en-US')]:[]);
  assert.ok(text(section).includes(locale==='zh'?'累计访问次数':'Total Visits'));
  assert.ok(text(section).includes(locale==='zh'?'累计页面浏览量':'Total Page Views'));
  assert.ok(text(section).includes(locale==='zh'?'7 天趋势':'7-DAY TREND'));
